@@ -1,0 +1,37 @@
+name: Publish official upstream hub and game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate site
+        run: |
+          test -s hub/index.html
+          test -s game/index.html
+          python3 scripts/check_forks.py
+      - name: Assemble public site
+        run: |
+          mkdir -p public/game public/community
+          cp hub/index.html public/index.html
+          cp game/index.html public/game/index.html
+          cp community/forks.json public/community/forks.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

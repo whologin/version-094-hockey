@@ -1,0 +1,16 @@
+name: Gameplay bug
+description: Report reproducible gameplay defects
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include expected behavior and steps to reproduce. Never share credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, platform and evidence

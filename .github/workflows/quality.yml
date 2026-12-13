@@ -1,0 +1,23 @@
+name: Quality gates
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required project files
+        run: |
+          test -s game/index.html
+          test -s LICENSE
+          test -s CONTRIBUTING.md
+          test -s SECURITY.md
+      - name: Validate embedded JavaScript syntax
+        run: python3 scripts/check_game.py
+
+      - name: Validate community fork directory
+        run: python3 scripts/check_forks.py

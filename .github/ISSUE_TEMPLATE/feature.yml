@@ -1,0 +1,14 @@
+name: Gameplay improvement
+description: Suggest an improvement grounded in hockey gameplay
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement and why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would we know it works?
